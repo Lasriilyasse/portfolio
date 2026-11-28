@@ -1,19 +1,384 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr" data-theme="dark">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Ilyasse Lasri – IT &amp; Networks Engineer</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Hanken+Grotesk:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600;700&family=Geist:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+/* ---- tokens ---- */
+:root{
+  --bg:#0A0A0B;--surface:#121214;--elevated:#1A1A1D;--border:#26262B;
+  --text:#F2F2EE;--muted:#85858C;--accent:#D4FF3A;--accent-ink:#0A0A0B;
+  --ink:var(--text);--line:var(--border);--accent-soft:var(--accent);
+  --rope:var(--muted);--on:var(--text);--head:var(--bg);
+  --disp:'Instrument Serif',Georgia,serif;
+  --body:'Geist',Arial,sans-serif;
+  --mono:'Geist Mono','SFMono-Regular',Consolas,monospace;
+  color-scheme:dark;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+:root:not([data-theme]),:root[data-theme="light"]{
+  --bg:#F7F7F5;--surface:#FFFFFF;--elevated:#EFEFF0;--border:#D8D8DE;
+  --text:#161619;--muted:#626268;--accent:#4A6200;--accent-ink:#FFFFFF;
+  color-scheme:light;
+}
+@media(prefers-color-scheme:dark){
+  :root:not([data-theme]){
+    --bg:#0A0A0B;--surface:#121214;--elevated:#1A1A1D;--border:#26262B;
+    --text:#F2F2EE;--muted:#85858C;--accent:#D4FF3A;--accent-ink:#0A0A0B;
+    color-scheme:dark;
+  }
+}
+
+/* ---- base ---- */
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 80px)}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 var(--body);overflow-x:hidden;transition:background .3s,color .3s}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--head);z-index:60}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* ---- header ---- */
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:var(--head);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font:800 20px var(--disp);text-decoration:none;letter-spacing:-.02em}
+.logo span{color:var(--accent)}
+nav{display:flex;align-items:center;gap:6px}
+nav a{padding:8px 14px;border-radius:10px;font:400 13px/1.6 var(--mono);letter-spacing:.04em;text-transform:uppercase;text-decoration:none;color:var(--muted);transition:color .2s,background .2s}
+nav a:hover{color:var(--ink);background:var(--elevated)}
+.tbtn{width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink);display:grid;place-items:center;cursor:pointer;margin-left:6px}
+.tbtn.lang{font:400 13px/1.6 var(--mono);letter-spacing:.04em;text-transform:uppercase}
+.tbtn .sun{display:none}
+:root[data-theme="dark"] .tbtn .sun{display:block}:root[data-theme="dark"] .tbtn .moon{display:none}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .tbtn .sun{display:block}:root:not([data-theme="light"]) .tbtn .moon{display:none}}
+@media(max-width:620px){nav a{padding:8px 9px;font-size:14px}}
+@media(max-width:480px){nav a:nth-child(n+3){display:none}}
+
+/* ---- hero ---- */
+/* hero */
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:24px;align-items:start;padding-top:56px}
+.hero h1{font:800 clamp(38px,5.6vw,68px)/1.02 var(--disp);letter-spacing:-.035em;margin:0 0 24px;max-width:13ch}
+.hero h1 em{font-style:normal;color:var(--muted);font-weight:500}
+.hero p{color:var(--muted);font:400 17px/1.6 var(--body);max-width:65ch;margin:0 0 32px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:14px;font:400 17px/1.6 var(--body);text-decoration:none;border:1px solid var(--line);background:var(--surface);transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.pri{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);box-shadow:none}
+.facts{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:40px;color:var(--muted);font:400 13px/1.6 var(--mono);letter-spacing:.04em;text-transform:uppercase}
+.facts span{display:inline-flex;align-items:center;gap:8px}
+
+/* ---- badge ---- */
+/* lanyard stage */
+.stage{position:relative;height:710px;touch-action:pan-y}
+.stage svg.rope{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.card{position:absolute;left:0;top:0;width:280px;height:472px;transform-origin:50% 0;will-change:transform;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;
+  background:var(--elevated);border:1px solid var(--line);border-radius:22px;padding:22px;display:flex;flex-direction:column;
+  box-shadow:none;overflow:hidden}
+.card.grab{cursor:grabbing}
+.card::before{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;
+  background:transparent;
+  background-size:300% 100%;background-position:var(--sx,50%) 0;mix-blend-mode:plus-lighter}
+.card{padding:0}
+.band{position:relative;height:128px;flex:none;color:var(--on);overflow:hidden;background:var(--elevated)}
+.band svg{position:absolute;inset:0;width:100%;height:100%}
+.band line{stroke:currentColor;stroke-opacity:.38;stroke-width:1.2}
+.band circle{fill:currentColor}
+.band .ring{fill:none;stroke:currentColor;stroke-opacity:.55;stroke-width:1.4}
+.slot{position:absolute;left:50%;top:14px;transform:translateX(-50%);width:58px;height:10px;border-radius:10px;background:var(--surface);box-shadow:none}
+.band .org{position:absolute;left:20px;bottom:14px;margin:0;font:400 13px/1.6 var(--mono);letter-spacing:.04em;text-transform:uppercase}
+.band .yr{position:absolute;right:20px;bottom:14px;font:400 13px/1.6 var(--mono);letter-spacing:.04em;text-transform:uppercase}
+.avatar{position:relative;width:160px;aspect-ratio:473/609;margin:-58px auto 0;border-radius:72px 72px 18px 18px;overflow:hidden;background:var(--surface);
+  border:4px solid var(--surface);box-shadow:none}
+.avatar img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;display:block;pointer-events:none}
+.id{padding:12px 22px 0;text-align:center}
+.card h3{font:400 36px/1 'Instrument Serif',Georgia,'Times New Roman',serif;letter-spacing:-.01em;margin:0}
+.card .role{color:var(--accent);font:400 13px/1.6 var(--mono);letter-spacing:.04em;text-transform:uppercase;margin:5px 0 0}
+.bar{margin:auto 22px 18px;display:flex;align-items:flex-end;justify-content:space-between;gap:10px;color:var(--ink)}
+.bar svg{height:30px;width:auto;flex:1;min-width:0;display:block}
+.bar span{font:400 13px/1.6 var(--mono);letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.swing{position:absolute;left:50%;bottom:0;transform:translateX(-50%);font:400 17px/1.6 var(--body);color:var(--muted);background:none;border:1px solid var(--line);border-radius:999px;padding:7px 14px;cursor:pointer}
+.swing:hover{color:var(--ink);border-color:var(--accent)}
+@media(max-width:860px){.hero{grid-template-columns:1fr}.stage{height:720px}}
+
+/* ---- sections ---- */
+/* sections */
+section{padding:84px 0 0}
+h2{font:400 clamp(28px,3.4vw,40px)/1.1 var(--disp);letter-spacing:-.03em;margin:0 0 10px}
+.lead{color:var(--muted);font:400 17px/1.6 var(--body);max-width:65ch;margin:0 0 36px}
+
+/* ---- projects ---- */
+.bento{display:grid;grid-template-columns:repeat(6,1fr);gap:18px}
+.proj{position:relative;grid-column:span 2;background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:26px;display:flex;flex-direction:column;gap:12px;overflow:hidden;transition:border-color .25s,transform .25s}
+.proj::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s;background:var(--elevated)}
+.proj:hover{border-color:var(--accent);transform:translateY(-3px)}.proj:hover::after{opacity:1}
+.proj.iot-open{grid-column:span 6}
+.proj.event-arch-open{grid-column:span 6}
+.proj.big{grid-column:span 2}.proj.big.open{grid-column:span 6}
+.abtn{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:400 17px/1.6 var(--body);cursor:pointer;transition:border-color .2s}
+.abtn:hover{border-color:var(--accent)}
+.abtn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
+.abtn[aria-expanded="true"] svg{transform:rotate(180deg)}
+.abtn[aria-expanded="true"] .l-show,.abtn[aria-expanded="false"] .l-hide{display:none}
+.proj .meta{font:400 13px/1.6 var(--mono);letter-spacing:.04em;text-transform:uppercase;color:var(--accent)}
+.proj h3{font:700 22px/1.2 var(--disp);letter-spacing:-.02em;margin:0}
+.proj.big h3{font-size:22px}
+.proj p{margin:0;color:var(--muted);font:400 17px/1.6 var(--body);max-width:65ch}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:6px}
+.tags span{font:400 13px/1.6 var(--mono);letter-spacing:.04em;text-transform:uppercase;padding:4px 11px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+.event-arch-toggle[aria-expanded="true"] svg{transform:rotate(180deg)}
+.event-arch-toggle[aria-expanded="true"] .l-show,.event-arch-toggle[aria-expanded="false"] .l-hide{display:none}
+.event-arch-panel[hidden]{display:none}
+.event-arch-figure{margin:8px 0 2px;max-width:100%;overflow-x:auto}
+.event-arch-svg{display:block;width:100%;min-width:760px;max-width:1000px;height:auto;margin:0 auto;font-family:var(--body)}
+.ev-canvas{fill:var(--bg);stroke:var(--line)}
+.ev-boundary{fill:var(--surface);stroke:var(--line);stroke-width:1.5}
+.ev-title{font:700 15px var(--disp);fill:var(--ink)}
+.ev-subtitle,.ev-boundary-label,.ev-link-label{font:600 9px var(--mono);letter-spacing:.04em;text-transform:uppercase;fill:var(--muted)}
+.ev-boundary-label{fill:var(--accent)}
+.ev-flow,.ev-infra-link,.ev-openfeign{fill:none;stroke:var(--muted);stroke-width:1.5}
+.ev-infra-link{stroke-dasharray:4 5;opacity:.8}
+.ev-openfeign{stroke:var(--accent);stroke-width:1.7}
+.ev-node>rect:first-child{fill:var(--surface);stroke:var(--line);stroke-width:1.5}
+.ev-node.ev-actor>rect:first-child{fill:var(--elevated)}
+.ev-node.ev-frontend>rect:first-child{stroke:var(--muted)}
+.ev-node.ev-api>rect:first-child{stroke:var(--accent)}
+.ev-node.ev-service>rect:first-child{stroke:var(--muted)}
+.ev-node.ev-database>rect:first-child{stroke:var(--muted)}
+.ev-node.ev-config>rect:first-child,.ev-node.ev-registry>rect:first-child{stroke:var(--muted)}
+.ev-node>circle,.ev-node>path{fill:none;stroke:var(--muted);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.ev-node.ev-actor>circle,.ev-node.ev-actor>path{fill:var(--muted);stroke:none}
+.ev-node .ev-icon{fill:var(--elevated);stroke:var(--border)}
+.ev-node .ev-icon-line{fill:none;stroke:var(--accent);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.ev-node-title{font:700 11px var(--disp);fill:var(--ink);text-anchor:middle}
+.ev-node-sub{font:500 9px var(--mono);letter-spacing:.04em;text-transform:uppercase;fill:var(--muted);text-anchor:middle}
+.ev-node-micro{font:600 7px var(--mono);fill:var(--muted);text-anchor:middle;letter-spacing:.04em;text-transform:uppercase}
+.ev-registry-dot{fill:var(--accent)!important;stroke:none!important}
+@media(max-width:620px){.event-arch-figure{margin-right:-12px}}
+.iot-toggle[aria-expanded="true"] svg{transform:rotate(180deg)}
+.iot-toggle[aria-expanded="true"] .l-show,.iot-toggle[aria-expanded="false"] .l-hide{display:none}
+.iot-panel{width:100%}
+.iot-panel[hidden]{display:none}
+.proj.iot-open .iot-panel{margin:2px 0}
+.iot-illustration{display:block;width:100%;max-width:780px;height:auto;margin:4px auto;color:var(--ink);font-family:var(--body)}
+.iot-canvas{fill:var(--bg);stroke:var(--line)}
+.iot-kicker,.iot-live-label,.iot-footer{font:600 10px var(--mono);letter-spacing:.04em;text-transform:uppercase;fill:var(--muted)}
+.iot-live-label{fill:var(--accent)}
+.iot-sensor{fill:var(--surface);stroke:var(--line);stroke-width:1.5}
+.iot-sensor-line{fill:none;stroke:var(--muted);stroke-width:2;stroke-linecap:round}
+.iot-wireline,.iot-antenna{fill:none;stroke:var(--accent);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.iot-board{fill:var(--elevated);stroke:var(--border);stroke-width:1.5}
+.iot-processor{fill:var(--ink);stroke:var(--bg);stroke-width:1}
+.iot-pin{fill:none;stroke:var(--bg);stroke-width:1.4;stroke-linecap:round}
+.iot-label,.iot-micro,.iot-board-label,.iot-screen-kicker,.iot-screen-label,.iot-screen-value{font-family:var(--mono);letter-spacing:.04em;text-transform:uppercase;fill:var(--ink)}
+.iot-label{font-size:9px;font-weight:700}.iot-micro{font-size:7px;fill:var(--muted)}
+.iot-board-label{font-size:10px;font-weight:700;fill:var(--text)}
+.iot-origin,.iot-packet{fill:var(--accent)}
+.iot-signal{fill:none;stroke:var(--accent);stroke-width:2;stroke-linecap:round;opacity:.65}
+.iot-dataflow{fill:none;stroke:var(--line);stroke-width:1.5;stroke-dasharray:3 4}
+.iot-packet{stroke:var(--bg);stroke-width:1.5}
+.iot-server,.iot-monitor{fill:var(--surface);stroke:var(--line);stroke-width:1.5}
+.iot-server-slot{fill:var(--bg);stroke:var(--line);stroke-width:.7}
+.iot-screen{fill:var(--bg);stroke:var(--line);stroke-width:.7}
+.iot-screen-kicker{font-size:6px;fill:var(--accent);font-weight:700}
+.iot-screen-label{font-size:6px;fill:var(--muted)}
+.iot-screen-value{font-size:9px;font-weight:700}
+.iot-chart{fill:none;stroke:var(--accent);stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.iot-divider{stroke:var(--line);stroke-width:1}
+.iot-footer{font-size:8px}
+.iot-arrow{fill:none;stroke:var(--accent);stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.iot-dataflow{animation:iot-dash 1.8s linear infinite}
+@keyframes iot-dash{to{stroke-dashoffset:-14}}
+@media(prefers-reduced-motion:reduce){.iot-dataflow{animation:none}}
+.topo{width:100%;height:auto;margin:6px 0 4px}
+.topo line{stroke:var(--line);stroke-width:1.5}
+.topo .n rect{fill:var(--bg);stroke:var(--line);stroke-width:1.2}
+.topo .n.hot rect{stroke:var(--border);fill:var(--elevated)}
+.topo text{font:400 13px/1.6 var(--mono);letter-spacing:.04em;text-transform:uppercase;fill:var(--ink);text-anchor:middle}
+.topo .pulse{stroke:var(--accent);stroke-width:2;stroke-dasharray:4 10;animation:flow 1.6s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-28}}
+@media(max-width:860px){.proj,.proj.big,.proj.half{grid-column:span 6;grid-row:auto}}
+
+.proj.half{grid-column:span 3}
+
+/* ---- certificates ---- */
+.certs{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.cert{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:24px;display:flex;flex-direction:column;gap:6px;transition:border-color .25s,transform .25s}
+.cert:hover{border-color:var(--accent);transform:translateY(-3px)}
+.cert .meta{font:400 13px/1.6 var(--mono);letter-spacing:.04em;text-transform:uppercase;color:var(--accent)}
+.cert h3{font:700 19px/1.25 var(--disp);letter-spacing:-.01em;margin:4px 0 2px}
+.cert p{margin:0;color:var(--muted);font:400 17px/1.6 var(--body);max-width:65ch}
+.cert a{margin-top:auto;padding-top:14px;font-weight:400;font-size:17px;color:var(--accent);text-decoration:none}
+.cert a:hover{text-decoration:underline}
+@media(max-width:960px){.certs{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:620px){.certs{grid-template-columns:1fr}}
+
+/* ---- architecture ---- */
+/* architecture diagram */
+.arch{margin:8px 0 2px}
+.dg{--c-infra:var(--muted);--c-svc:var(--accent);--c-ext:var(--muted);--c-db:var(--muted);--c-msg:var(--muted);--c-store:var(--muted);--c-actor:var(--muted);display:flex;flex-direction:column}
+.z,.plat{position:relative;border-radius:16px;padding:20px 12px 11px;border:1.5px dashed var(--border);background:var(--surface)}
+.plat{display:flex;flex-wrap:wrap;align-items:stretch;gap:12px;border:2px solid var(--border);background:var(--elevated);border-radius:20px;padding:22px 12px 12px;--g:var(--c-svc)}
+.plat .z{flex:1 1 auto}.plat .z:last-child{flex:3 1 380px}
+.z>h4,.plat>h4{position:absolute;top:-11px;left:14px;margin:0;padding:1px 11px;border-radius:999px;background:var(--surface);border:1px solid var(--border);font:700 12.5px/1.5 var(--disp);white-space:nowrap}
+.z>h4 small,.plat>h4 small{font:400 13px/1.6 var(--mono);letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin-left:6px}
+.g-infra{--g:var(--c-infra)}.g-svc{--g:var(--c-svc)}.g-ext{--g:var(--c-ext)}
+.tl{display:flex;flex-wrap:wrap;justify-content:space-around;gap:12px 8px}
+.t{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:78px;max-width:110px;text-align:center;cursor:default;border-radius:12px}
+.t .ic{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;color:var(--k,var(--muted));background:var(--surface);border:1.5px solid var(--border);transition:transform .2s}
+.t:hover .ic,.t:focus .ic{transform:translateY(-2px)}
+.t .ic svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.t b{font:400 13px/1.6 var(--mono);letter-spacing:.04em;text-transform:uppercase}
+.t small{font:400 13px/1.6 var(--mono);letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.t .tip{position:absolute;z-index:6;left:50%;bottom:calc(100% + 4px);transform:translateX(-50%);width:max-content;max-width:210px;background:var(--elevated);color:var(--text);font:400 17px/1.6 var(--body);padding:7px 10px;border-radius:9px;opacity:0;pointer-events:none;transition:opacity .15s}
+.t:hover .tip,.t:focus .tip{opacity:1}
+.k-infra{--k:var(--c-infra)}.k-svc{--k:var(--c-svc)}.k-ext{--k:var(--c-ext)}.k-msg{--k:var(--c-msg)}.k-store{--k:var(--c-store)}.k-db{--k:var(--c-db)}
+.r1{display:grid;grid-template-columns:4fr 3fr;gap:16px}
+.tube{--c:var(--c-svc);position:relative;flex:none;border-radius:6px;background:var(--elevated)}
+.tube::before{content:"";position:absolute;inset:3px;border-radius:3px;background:var(--border);animation:pf .9s linear infinite}
+@keyframes pf{to{background-position:11px 0}}
+.tube::after{content:"";position:absolute;border:7px solid transparent}
+.tube.h{width:24px;height:10px;align-self:center}
+.tube.h::after{left:100%;top:50%;margin-top:-7px;border-left:8px solid var(--c);border-right:0}
+.tube.v{width:10px;height:22px}
+.tube.v::before{background:var(--border);animation-name:pfv}
+@keyframes pfv{to{background-position:0 11px}}
+.tube.v::after{top:100%;left:50%;margin-left:-7px;border-top:8px solid var(--c);border-bottom:0}
+.vp{display:flex;justify-content:center;align-items:center;position:relative;height:36px}
+.vp u{position:absolute;left:calc(50% + 18px);text-decoration:none;font:400 13px/1.6 var(--mono);letter-spacing:.04em;text-transform:uppercase;color:var(--c)}
+.hint{max-width:65ch;margin:12px 0 0;font:400 17px/1.6 var(--body);color:var(--muted)}
+@media(prefers-reduced-motion:reduce){.tube::before{animation:none}}
+@media(max-width:860px){.r1{grid-template-columns:1fr}.tube.h{display:none}}
+
+/* ---- experience-stack ---- */
+.stack{border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:220px 1fr;gap:16px;padding:22px 0;border-bottom:1px solid var(--line)}
+.row h3{font:700 18px var(--disp);margin:0}
+.row p{margin:0;font:400 17px/1.6 var(--body);max-width:65ch}
+.row p small{color:var(--muted);font:400 13px/1.6 var(--mono);letter-spacing:.04em;text-transform:uppercase}
+@media(max-width:620px){.row{grid-template-columns:1fr;gap:6px}}
+.row small.d{display:block;color:var(--muted);font:400 13px/1.6 var(--mono);letter-spacing:.04em;text-transform:uppercase;margin-top:2px}
+
+/* ---- contact ---- */
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+.mail{font:400 17px/1.6 var(--body);word-break:break-word;display:inline-block;margin:6px 0 22px;text-decoration:none;border-bottom:2px solid var(--accent)}
+.links{display:flex;gap:12px;flex-wrap:wrap}
+form{display:grid;gap:14px;background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:26px}
+label{font:400 13px/1.6 var(--mono);letter-spacing:.04em;text-transform:uppercase;color:var(--muted);display:grid;gap:6px}
+input,textarea{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px;width:100%;resize:vertical}
+input:focus,textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+form .btn{justify-content:center;cursor:pointer;font-family:inherit}
+.note{max-width:65ch;font:400 17px/1.6 var(--body);color:var(--muted);margin:0}
+@media(max-width:860px){.contact{grid-template-columns:1fr;gap:28px}}
+
+/* ---- footer ---- */
+footer{margin-top:96px;border-top:1px solid var(--line);padding:26px 0;color:var(--muted);font:400 17px/1.6 var(--body)}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+@media(prefers-reduced-motion:reduce){.topo .pulse{animation:none}html{scroll-behavior:auto}}
+
+/* ---- editorial system ---- */
+:root{--page-paper:var(--bg);--page-rule:var(--border);--page-ink:var(--text);--page-muted:var(--muted);--page-accent:var(--accent);color-scheme:dark}
+html{scroll-padding-top:84px}
+body{background:var(--page-paper);color:var(--page-ink)}
+header{background:var(--page-paper);border-color:var(--page-rule);backdrop-filter:none;-webkit-backdrop-filter:none}
+header .wrap{height:76px}
+.logo{font:400 27px/1 'Instrument Serif',Georgia,serif;letter-spacing:0}
+.logo span{color:var(--page-accent)}
+nav{gap:4px}
+nav a{padding:9px 12px;border:0;border-bottom:1px solid transparent;border-radius:0;color:var(--page-muted);font:400 13px/1.6 var(--mono);letter-spacing:.04em;text-transform:uppercase;transition:color .2s,border-color .2s}
+nav a:hover{color:var(--page-ink);background:none;border-bottom-color:var(--page-accent)}
+.tbtn{width:36px;height:36px;border-radius:6px;background:transparent;border-color:var(--page-rule);margin-left:4px}
+.tbtn.lang{font-size:13px}
+#top .hero{grid-template-columns:minmax(0,1.2fr) minmax(280px,.8fr);gap:clamp(40px,8vw,112px);align-items:center;padding-top:82px;padding-bottom:44px}
+.eyebrow{margin:0 0 22px;color:var(--page-accent);font:400 13px/1.6 var(--mono);letter-spacing:.04em;text-transform:uppercase}
+#top .hero h1{font:400 clamp(54px,6.2vw,78px)/.94 'Instrument Serif',Georgia,serif;letter-spacing:-.025em;max-width:13ch;margin:0 0 26px}
+#top .hero h1 em{font-style:italic;color:var(--page-accent);font-weight:400}
+#top .hero p:not(.eyebrow){max-width:65ch;color:var(--page-muted);font:400 17px/1.6 var(--body)}
+.btn{padding:12px 18px;border-radius:6px;box-shadow:none;transition:background .2s,border-color .2s,color .2s}
+.btn:hover{transform:none;box-shadow:none}
+.btn.pri{background:var(--page-accent);border-color:var(--page-accent);color:var(--accent-ink);box-shadow:none}
+.btn.pri:hover{background:var(--elevated);border-color:var(--border);color:var(--text)}
+.facts{margin-top:30px;padding-top:18px;border-top:1px solid var(--page-rule);gap:10px 18px;color:var(--page-muted);font:400 13px/1.6 var(--mono);letter-spacing:.04em;text-transform:uppercase}
+.facts a{text-decoration-color:var(--page-rule);text-underline-offset:3px}
+.stage{height:640px;touch-action:pan-y}
+.card{width:260px;height:400px;border-radius:8px;box-shadow:none}
+.card::before{display:none}
+.band{background:var(--elevated);color:var(--text)}
+.avatar{width:142px;border-radius:5px;border-color:var(--surface);box-shadow:none}
+.id{padding-top:10px}
+.swing{border-radius:6px;border-color:var(--page-rule)}
+.swing:hover{color:var(--page-accent);border-color:var(--page-accent)}
+section{padding:44px 0 0}
+section>.wrap{padding-top:28px;border-top:1px solid var(--page-rule)}
+section h2{margin-bottom:12px;color:var(--page-ink);font:400 clamp(38px,4.4vw,54px)/1 'Instrument Serif',Georgia,serif;letter-spacing:-.015em}
+.lead{max-width:65ch;margin-bottom:30px;color:var(--page-muted);font:400 17px/1.6 var(--body)}
+.bento{grid-template-columns:repeat(12,minmax(0,1fr));gap:18px}
+.proj,.proj.big,.proj.half{grid-column:span 6;grid-row:auto;position:relative;height:100%;min-height:310px;min-width:0;background:var(--surface);border:1px solid var(--page-rule);border-radius:8px;padding:24px;gap:12px;overflow:visible;transition:border-color .2s}
+.proj.big.open,.proj.iot-open,.proj.event-arch-open{grid-column:span 12}
+.proj::after{display:none}
+.proj:hover{background:var(--elevated);border-color:var(--border);transform:none}
+.proj .meta,.cert .meta{font:400 13px/1.6 var(--mono);letter-spacing:.04em;text-transform:uppercase;color:var(--page-muted)}
+.proj h3{font:400 29px/1.05 'Instrument Serif',Georgia,serif;letter-spacing:0;margin:0}
+.proj p{max-width:65ch;color:var(--page-muted);font:400 17px/1.6 var(--body)}
+.tags{gap:4px 0}
+.tags span{font:400 13px/1.6 var(--mono);letter-spacing:.04em;text-transform:uppercase;padding:1px 9px;border:0;border-left:1px solid var(--page-rule);border-radius:0;color:var(--page-muted)}
+.abtn{border-radius:6px}
+.certs{grid-template-columns:repeat(12,minmax(0,1fr));gap:18px}
+.cert{grid-column:span 6;height:100%;min-height:220px;min-width:0;background:var(--surface);border:1px solid var(--page-rule);border-radius:8px;padding:24px;gap:8px;transition:border-color .2s}
+.cert:hover{background:var(--elevated);border-color:var(--border);transform:none}
+.cert h3{font:400 25px/1.08 'Instrument Serif',Georgia,serif;letter-spacing:0;margin:4px 0}
+.cert p{color:var(--page-muted);font:400 17px/1.6 var(--body);max-width:65ch}
+.cert a{color:var(--page-accent);text-decoration:underline;text-decoration-color:transparent;text-underline-offset:3px;transition:text-decoration-color .2s}
+.cert a:hover{text-decoration-color:currentColor}
+.stack{border-top:1px solid var(--page-rule)}
+.row{grid-template-columns:minmax(180px,220px) minmax(0,1fr);gap:36px;padding:21px 0;border-bottom:1px solid var(--page-rule)}
+.row h3{font:400 21px/1.2 'Instrument Serif',Georgia,serif;color:var(--page-muted)}
+.row p{max-width:65ch;color:var(--page-ink);font:400 17px/1.6 var(--body)}
+.row small.d{color:var(--page-muted)}
+.dg{--c-infra:var(--border);--c-svc:var(--muted);--c-ext:var(--border);--c-db:var(--border);--c-msg:var(--border);--c-store:var(--border)}
+.proj .t .ic{border-radius:2px}
+.t:hover .ic,.t:focus .ic{transform:none}
+.tube{background:var(--elevated)}
+.tube::before,.iot-dataflow,.topo .pulse{animation:none}
+.event-arch-figure{border-top:1px solid var(--page-rule);padding-top:16px}
+footer{margin-top:82px;border-color:var(--page-rule);color:var(--page-muted)}
+@media(max-width:860px){
+  #top .hero{grid-template-columns:1fr;gap:42px}
+  .stage{height:630px}
+  .proj,.proj.big,.proj.half{grid-column:span 6}
+  .proj.big.open,.proj.iot-open,.proj.event-arch-open{grid-column:span 12}
+  .cert{grid-column:span 6}
+}
+@media(max-width:620px){
+  header .wrap{height:64px}
+  nav{gap:0}
+  nav a{padding:8px 7px;font-size:12px}
+  #top .hero{padding-top:54px;padding-bottom:32px}
+  #top .hero h1{font-size:clamp(48px,13vw,68px);max-width:13ch}
+  .bento,.certs{column-gap:0;row-gap:14px}
+  .proj,.proj.big,.proj.half,.proj.big.open,.proj.iot-open,.proj.event-arch-open,
+  .cert{grid-column:span 12}
+  .t .tip{position:fixed;left:16px;right:16px;bottom:16px;width:auto;max-width:none;transform:none;border-radius:2px}
+  .stage{height:620px}
+  section{padding-top:36px}
+  section>.wrap{padding-top:22px}
+  .row{grid-template-columns:1fr;gap:5px;padding:17px 0}
+}
+
+
+</style>
 
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></symbol>
   <symbol id="pin" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+  <symbol id="phone" viewBox="0 0 24 24"><path d="M7 3h10a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M11 18h2"/></symbol>
+  <symbol id="link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.1 0l3-3A5 5 0 0 0 13 2.9l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.1 0l-3 3A5 5 0 0 0 11 21.1l1.7-1.7"/></symbol>
   <symbol id="git" viewBox="0 0 24 24"><path d="M9 19c-4 1.2-4-2-6-2.5m12 4.5v-3.2a2.8 2.8 0 0 0-.8-2.2c2.700-.3 5.500-1.300 5.500-6a4.600 4.600 0 0 0-1.300-3.200 4.300 4.300 0 0 0-.1-3.200s-1-.3-3.300 1.300a11.400 11.400 0 0 0-6 0C6.700 2.900 5.700 3.200 5.700 3.200a4.300 4.300 0 0 0-.1 3.200A4.600 4.600 0 0 0 4.300 9.600c0 4.700 2.800 5.700 5.500 6a2.800 2.800 0 0 0-.8 2.200V21"/></symbol>
   <symbol id="in" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 11v5M8 8v.01M12 16v-5m0 2.500c0-1.400 1-2.500 2.300-2.500S16.500 12 16.500 13.500V16"/></symbol>
   <symbol id="moon" viewBox="0 0 24 24"><path d="M20 14.500A8 8 0 0 1 9.500 4 8 8 0 1 0 20 14.500z"/></symbol>
@@ -24,8 +389,8 @@
   <div class="wrap">
     <a class="logo" href="#top">Ilyasse<span>.dev</span></a>
     <nav aria-label="Main">
-      <a href="#projects" data-fr="Projets">Projects</a><a href="#experience" data-fr="Expérience">Experience</a><a href="#certifications" data-fr="Certificats">Certificates</a><a href="#stack" data-fr="Compétences">Stack</a>
-      <button class="tbtn lang" id="lang" aria-label="Switch language" type="button">FR</button><button class="tbtn" id="theme" aria-label="Toggle theme"><svg class="i moon"><use href="#moon"/></svg><svg class="i sun"><use href="#sun"/></svg></button>
+      <a href="#projects" data-fr="Projets">Projects</a><a href="#stack" data-fr="Compétences">Skills</a><a href="#certifications" data-fr="Certificats">Certificates</a><a href="#education" data-fr="Formation">Education</a>
+      <button class="tbtn lang" id="lang" aria-label="Switch language" type="button">FR</button><button class="tbtn" id="theme" aria-label="Toggle theme" aria-pressed="false" type="button"><svg class="i moon"><use href="#moon"/></svg><svg class="i sun"><use href="#sun"/></svg></button>
     </nav>
   </div>
 </header>
@@ -33,16 +398,19 @@
 <main id="top">
 <div class="wrap hero">
   <div>
-    <h1 data-fr="Ilyasse Lasri conçoit des microservices qui passent à l’échelle <em>et des réseaux toujours disponibles.</em>">Ilyasse Lasri builds microservices that scale <em>and networks that stay up.</em></h1>
-    <p data-fr="Ingénieur en informatique et réseaux diplômé de l’EMSI Rabat (MIAGE, 2023–2026). Je conçois des architectures microservices et des backends, je développe de la télémétrie IoT en temps réel et j’ai effectué quatre stages, de DXC Technology au Ministère de l’Habitat.">Computer and networks engineer from EMSI Rabat (MIAGE, 2023–2026). I design microservice architectures and backends, build real-time IoT telemetry, and have completed four internships, from DXC Technology to the Ministère de l’Habitat.</p>
+    <p class="eyebrow" data-fr="Rabat, Maroc · Ingénierie logicielle">Rabat, Morocco · Software engineering</p>
+    <h1 data-fr="Je transforme des problèmes concrets en logiciels fiables <em>des API jusqu’au terrain.</em>">I turn real-world problems into dependable software <em>from APIs to the edge.</em></h1>
+    <p data-fr="Ingénieur en informatique et réseaux diplômé de l’EMSI, je conçois des backends Java/Spring, des interfaces web et des systèmes connectés. J’aime rendre les workflows complexes plus simples, observables et utiles — avec une attention particulière à la fiabilité et à l’expérience des personnes qui les utilisent.">Computer and networks engineer, recently graduated from EMSI. I build Java/Spring backends, web interfaces and connected systems, with a focus on making complex workflows simpler, observable and genuinely useful to the people who rely on them.</p>
     <div class="btns">
       <a class="btn pri" href="#projects" data-fr="Voir les projets">See projects</a>
       <a class="btn" href="mailto:ilyasselasri5@gmail.com"><svg class="i"><use href="#mail"/></svg><span data-fr="M’écrire">Email me</span></a>
     </div>
     <div class="facts">
       <span><svg class="i"><use href="#pin"/></svg>Rabat, Maroc</span>
-      <span><svg class="i"><use href="#git"/></svg><a href="https://github.com/ilyasselasri">github.com/ilyasselasri</a></span>
-      <span><svg class="i"><use href="#in"/></svg><a href="https://linkedin.com/in/ilyasse-lasri">linkedin.com/in/ilyasse-lasri</a></span>
+      <span><svg class="i"><use href="#mail"/></svg><a href="mailto:ilyasselasri5@gmail.com">Gmail</a></span>
+      <span><svg class="i"><use href="#git"/></svg><a href="https://github.com/Lasriilyasse" target="_blank" rel="noopener">github</a></span>
+      <span><svg class="i"><use href="#in"/></svg><a href="https://www.linkedin.com/in/ilyasse-lasri-b11593217/" target="_blank" rel="noopener">linkedin</a></span>
+      <span><svg class="i"><use href="#link"/></svg><a href="https://linktr.ee/Lasriilyasse" target="_blank" rel="noopener">Linktree</a></span>
     </div>
   </div>
 
@@ -58,18 +426,24 @@
         <h3>Ilyasse Lasri</h3>
         <div class="role" data-fr="Ingénieur Informatique &amp; Réseaux">IT &amp; Networks Engineer</div>
       </div>
-      <div class="bar"><svg viewBox="0 0 107.8 30" preserveAspectRatio="none" aria-hidden="true" fill="currentColor"><rect x="0" y="0" width="2.8" height="30"/><rect x="4.199999999999999" y="0" width="1.4" height="30"/><rect x="8.399999999999999" y="0" width="4.2" height="30"/><rect x="13.999999999999998" y="0" width="2.8" height="30"/><rect x="19.599999999999998" y="0" width="4.2" height="30"/><rect x="23.799999999999997" y="0" width="1.4" height="30"/><rect x="27.999999999999996" y="0" width="4.2" height="30"/><rect x="37.79999999999999" y="0" width="4.2" height="30"/><rect x="41.999999999999986" y="0" width="1.4" height="30"/><rect x="46.19999999999998" y="0" width="4.2" height="30"/><rect x="50.39999999999998" y="0" width="2.8" height="30"/><rect x="55.99999999999997" y="0" width="4.2" height="30"/><rect x="60.199999999999974" y="0" width="1.4" height="30"/><rect x="64.39999999999998" y="0" width="1.4" height="30"/><rect x="67.19999999999999" y="0" width="1.4" height="30"/><rect x="70.0" y="0" width="1.4" height="30"/><rect x="72.80000000000001" y="0" width="4.2" height="30"/><rect x="78.40000000000002" y="0" width="2.8" height="30"/><rect x="84.00000000000001" y="0" width="1.4" height="30"/><rect x="88.20000000000002" y="0" width="2.8" height="30"/><rect x="93.80000000000001" y="0" width="1.4" height="30"/><rect x="96.60000000000002" y="0" width="4.2" height="30"/><rect x="100.80000000000003" y="0" width="1.4" height="30"/><rect x="103.60000000000004" y="0" width="2.8" height="30"/></svg><span>ilyasse.dev</span></div>
+      <div class="bar"><svg viewBox="0 0 107.8 30" preserveAspectRatio="none" aria-hidden="true" fill="currentColor"><rect x="0" y="0" width="2.8" height="30"/><rect x="4.199999999999999" y="0" width="1.4" height="30"/><rect x="8.399999999999999" y="0" width="4.2" height="30"/><rect x="13.999999999999998" y="0" width="2.8" height="30"/><rect x="19.599999999999998" y="0" width="4.2" height="30"/><rect x="23.799999999999997" y="0" width="1.4" height="30"/><rect x="27.999999999999996" y="0" width="4.2" height="30"/><rect x="37.79999999999999" y="0" width="4.2" height="30"/><rect x="41.999999999999986" y="0" width="1.4" height="30"/><rect x="46.19999999999998" y="0" width="4.2" height="30"/><rect x="50.39999999999998" y="0" width="2.8" height="30"/><rect x="55.99999999999997" y="0" width="4.2" height="30"/><rect x="60.199999999999974" y="0" width="1.4" height="30"/><rect x="64.39999999999998" y="0" width="1.4" height="30"/><rect x="67.19999999999999" y="0" width="1.4" height="30"/><rect x="70.0" y="0" width="1.4" height="30"/><rect x="72.80000000000001" y="0" width="4.2" height="30"/><rect x="78.40000000000002" y="0" width="2.8" height="30"/><rect x="84.00000000000001" y="0" width="1.4" height="30"/><rect x="88.20000000000002" y="0" width="2.8" height="30"/><rect x="93.80000000000001" y="0" width="1.4" height="30"/><rect x="96.60000000000002" y="0" width="4.2" height="30"/><rect x="100.80000000000003" y="0" width="1.4" height="30"/><rect x="103.60000000000004" y="0" width="2.8" height="30"/></svg>      <span>ilyasse.dev</span></div>
     </div>
-    <button class="swing" id="swing" type="button">Give it a swing</button>
+    <button class="swing" id="swing" type="button" data-fr="Faire osciller">Give it a swing</button>
   </div>
 </div>
 
 <section id="projects"><div class="wrap">
   <h2 data-fr="Projets">Projects</h2>
-  <p class="lead" data-fr="Des systèmes que j’ai conçus et construits, d’une plateforme de recrutement chez DXC à un pipeline d’alertes IoT en temps réel.">Systems I designed and built, from a recruitment platform at DXC to a real-time IoT alerting pipeline.</p>
+  <p class="lead" data-fr="Des outils concrets pour rapprocher les gens, simplifier les opérations et rendre les données exploitables.">Practical software that brings people together, simplifies operations and makes data useful.</p>
   <div class="bento">
     <article class="proj big">
-      <div class="meta" data-fr="Stage PFE, DXC Technology, avril–septembre 2026">PFE internship, DXC Technology, April–September 2026</div>
+      <div class="meta" data-fr="Projet en cours · Services de proximité">In progress · Neighborhood services</div>
+      <h3 data-fr="Neighborhood Task Hub">Neighborhood Task Hub</h3>
+      <p data-fr="Une plateforme de services entre voisins : publiez une tâche avec un budget indicatif et trouvez de l’aide à proximité. Le backend Spring Boot est sécurisé avec Spring Security et JWT ; PostgreSQL/PostGIS recherche les tâches par rayon, Redis accélère les consultations fréquentes et React porte l’interface. Tests avec JUnit 5 et Mockito.">A neighborhood help platform: post a task with an indicative budget and find nearby people ready to help. The Spring Boot backend uses Spring Security and JWT; PostgreSQL/PostGIS finds tasks by radius, Redis speeds up frequent reads, and React powers the interface. Tested with JUnit 5 and Mockito.</p>
+      <div class="tags"><span>Spring Boot</span><span>Spring Security</span><span>JWT</span><span>PostgreSQL / PostGIS</span><span>Redis</span><span>React</span><span>JUnit 5</span></div>
+    </article>
+    <article class="proj big">
+      <div class="meta" data-fr="Plateforme de recrutement IA · DXC Technology · 2026">AI recruitment platform · DXC Technology · 2026</div>
       <h3 data-fr="Plateforme de Recrutement Intelligente">Smart Recruitment Platform</h3>
       <p data-fr="Microservices Spring Boot pour Auth, Candidat, Offres, Candidature et Entretien, orchestrés via Eureka, Spring Cloud Config et une API Gateway. Un service NLP Python/FastAPI analyse les CV avec un modèle NER CamemBERT fine-tuné.">Spring Boot microservices for Auth, Candidate, Offers, Application and Interview, orchestrated through Eureka, Spring Cloud Config and an API Gateway. A Python/FastAPI NLP service analyses CVs with a fine-tuned CamemBERT NER model.</p>
       <button class="abtn" type="button" id="archToggle" aria-expanded="false" aria-controls="archPanel"><span class="l-show" data-fr="Voir l’architecture">Show architecture</span><span class="l-hide" data-fr="Masquer l’architecture">Hide architecture</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
@@ -155,14 +529,14 @@
         <rect class="iot-canvas" x="1" y="1" width="418" height="268" rx="12"/>
         <rect x="2" y="2" width="416" height="266" rx="11" fill="url(#iot-grid-pattern)"/>
         <text class="iot-kicker" x="18" y="25">FIELD SYSTEM / 01</text>
-        <circle cx="368" cy="21" r="3.5" fill="#3fc79a"/>
+        <circle cx="368" cy="21" r="3.5" fill="var(--accent)"/>
         <text class="iot-live-label" x="378" y="25">LIVE</text>
 
         <g aria-hidden="true">
           <path class="iot-wireline" d="M46 111V158H87"/>
           <rect class="iot-sensor" x="21" y="57" width="50" height="66" rx="5"/>
           <path class="iot-sensor-line" d="M30 70h32M30 78h32M30 86h32M30 94h32M30 102h32"/>
-          <circle cx="29" cy="113" r="2" fill="#f2bd55"/><circle cx="46" cy="113" r="2" fill="#f2bd55"/><circle cx="63" cy="113" r="2" fill="#f2bd55"/>
+          <circle cx="29" cy="113" r="2" fill="var(--accent)"/><circle cx="46" cy="113" r="2" fill="var(--accent)"/><circle cx="63" cy="113" r="2" fill="var(--accent)"/>
           <text class="iot-label" x="46" y="139" text-anchor="middle" data-fr="DHT22">DHT22</text>
           <text class="iot-micro" x="46" y="151" text-anchor="middle" data-fr="CAPTEUR">SENSOR</text>
 
@@ -170,7 +544,7 @@
           <path class="iot-antenna" d="M91 100h20v7H99v7h12"/>
           <rect class="iot-processor" x="119" y="107" width="45" height="42" rx="3"/>
           <path class="iot-pin" d="M124 103v4m9-4v4m9-4v4m9-4v4m9-4v4m-36 42v4m9-4v4m9-4v4m9-4v4m9-4v4"/>
-          <circle cx="174" cy="100" r="2.5" fill="#f2bd55"/>
+          <circle cx="174" cy="100" r="2.5" fill="var(--accent)"/>
           <text class="iot-board-label" x="133" y="163" text-anchor="middle">ESP32</text>
 
           <circle class="iot-origin" cx="191" cy="130" r="3.5"/>
@@ -182,7 +556,7 @@
           <rect class="iot-server-slot" x="270" y="109" width="39" height="12" rx="3"/>
           <rect class="iot-server-slot" x="270" y="126" width="39" height="12" rx="3"/>
           <rect class="iot-server-slot" x="270" y="143" width="39" height="9" rx="3"/>
-          <circle cx="302" cy="115" r="2" fill="#3fc79a"/><circle cx="302" cy="132" r="2" fill="#3fc79a"/>
+          <circle cx="302" cy="115" r="2" fill="var(--accent)"/><circle cx="302" cy="132" r="2" fill="var(--accent)"/>
           <text class="iot-label" x="289" y="177" text-anchor="middle">SPRING BOOT</text>
 
           <path class="iot-dataflow" d="M319 130H341"/>
@@ -204,7 +578,7 @@
         <text class="iot-footer" x="151" y="231">PROCESS</text>
         <path class="iot-arrow" d="M214 227h55m-5-4 5 4-5 4"/>
         <text class="iot-footer" x="282" y="231" data-fr="TEMPS RÉEL">REAL-TIME</text>
-        <circle cx="384" cy="227" r="3" fill="#3fc79a"/>
+        <circle cx="384" cy="227" r="3" fill="var(--accent)"/>
       </svg>
       </div>
       <div class="tags"><span>ESP32</span><span>Spring Boot</span><span>SSE</span></div>
@@ -224,20 +598,33 @@
   </div>
 </div></section>
 
-<section id="experience"><div class="wrap">
-  <h2 data-fr="Expérience">Experience</h2>
-  <p class="lead" data-fr="Quatre stages en logiciel d’entreprise, bureau d’études, IT gouvernemental et mobile.">Four internships across enterprise software, engineering, government IT and mobile.</p>
+<section id="education"><div class="wrap">
+  <h2 data-fr="Formation">Education</h2>
+  <p class="lead" data-fr="Un parcours en informatique, réseaux et développement d’applications.">A foundation in computer science, networks and application development.</p>
   <div class="stack">
-    <div class="row"><div><h3>DXC Technology</h3><small class="d" data-fr="Stage PFE · Avr–Sep 2026">PFE internship · Apr–Sep 2026</small></div><p data-fr="Conception d’une architecture microservices Spring Boot (Auth, Candidat, Offres, Candidature, Entretien) orchestrée via Eureka, Spring Cloud Config et une API Gateway. Développement d’un service NLP Python/FastAPI pour l’analyse de CV, avec un modèle NER CamemBERT fine-tuné.">Designed a Spring Boot microservices architecture (Auth, Candidate, Offers, Application, Interview) orchestrated with Eureka, Spring Cloud Config and an API Gateway. Built a Python/FastAPI NLP service for CV analysis with a fine-tuned CamemBERT NER model.</p></div>
-    <div class="row"><div><h3>Groupe Ingevolution</h3><small class="d" data-fr="Stage PFA · Juil–Août 2025">PFA internship · Jul–Aug 2025</small></div><p data-fr="Développement d’une application web de gestion documentaire pour des projets de construction : analyse des besoins, conception UML et backend Spring Boot avec base de données SQL.">Built a document management web app for construction projects: requirements analysis, UML design, and a Spring Boot backend with an SQL database.</p></div>
-    <div class="row"><div><h3>Agence Nationale des Eaux et Forêts</h3><small class="d" data-fr="Stage PFA · Juil–Août 2024">PFA internship · Jul–Aug 2024</small></div><p data-fr="Développement d’une application web PHP de gestion des tickets et incidents techniques, avec tableau de bord en temps réel et classification automatique des tickets.">Built a PHP web app to manage tickets and technical incidents, with a real-time dashboard and automatic ticket classification.</p></div>
-    <div class="row"><div><h3>Ministère de l’Habitat</h3><small class="d" data-fr="Stage PFE · Mars–Avr 2023">PFE internship · Mar–Apr 2023</small></div><p data-fr="Développement d’un prototype d’application mobile d’inventaire pour le recensement des équipements terrain, simplifiant la collecte et la gestion des données via une interface intuitive.">Built a prototype mobile inventory app to survey field equipment, simplifying data collection and management through an intuitive interface.</p></div>
-  </div>
-  <h2 style="margin-top:56px" data-fr="Formation">Education</h2>
-  <div class="stack" style="margin-top:24px">
     <div class="row"><div><h3>EMSI Rabat</h3><small class="d">2023–2026</small></div><p data-fr="Diplôme d’Ingénieur en Informatique et Réseaux, option MIAGE (École Marocaine des Sciences de l’Ingénieur).">Engineering degree in Computer Science and Networks, MIAGE option (École Marocaine des Sciences de l’Ingénieur).</p></div>
     <div class="row"><div><h3>ISTA NTIC</h3><small class="d">2021–2023</small></div><p data-fr="DTS en Développement Digital, option développement d’applications mobiles.">DTS in Digital Development, focused on mobile application development.</p></div>
     <div class="row"><div><h3>Lycée Moulay Tayeb Alaoui</h3><small class="d">2019–2020</small></div><p data-fr="Baccalauréat Sciences Physiques.">Baccalauréat in Physical Sciences.</p></div>
+  </div>
+</div></section>
+
+<section id="stack"><div class="wrap">
+  <h2 data-fr="Compétences techniques">Technical skills</h2>
+  <p class="lead" data-fr="Un aperçu des technologies que j’utilise pour concevoir, connecter et livrer des solutions.">A practical toolkit for designing, connecting and shipping software.</p>
+  <div class="stack">
+    <div class="row"><h3 data-fr="Langages">Languages</h3><p data-fr="Java, Python, PHP, C++, SQL, PL/SQL, JavaScript">Java, Python, PHP, C++, SQL, PL/SQL, JavaScript</p></div>
+    <div class="row"><h3>Backend</h3><p data-fr="Spring Boot, Spring MVC, Spring Data JPA / Hibernate, Spring Security, Spring Cloud, Spring Cloud Config, Spring Cloud Gateway, JWT, JEE">Spring Boot, Spring MVC, Spring Data JPA / Hibernate, Spring Security, Spring Cloud, Spring Cloud Config, Spring Cloud Gateway, JWT, JEE</p></div>
+    <div class="row"><h3 data-fr="API &amp; Intégration">API &amp; Integration</h3><p data-fr="API REST, GraphQL, gRPC, OpenFeign, Swagger, OAuth 2.0">REST APIs, GraphQL, gRPC, OpenFeign, Swagger, OAuth 2.0</p></div>
+    <div class="row"><h3 data-fr="Frontend">Frontend</h3><p>React.js, Thymeleaf, HTML, CSS</p></div>
+    <div class="row"><h3 data-fr="Bases de données">Databases</h3><p>MySQL, PostgreSQL, PostGIS, Oracle, SQL Server</p></div>
+    <div class="row"><h3 data-fr="Tests">Testing</h3><p>JUnit 5, Mockito, Postman</p></div>
+    <div class="row"><h3>CI/CD</h3><p>Git, GitHub, GitHub Actions, Maven, Docker</p></div>
+    <div class="row"><h3 data-fr="Messagerie &amp; Temps réel">Messaging &amp; Real-time</h3><p>Apache Kafka, Server-Sent Events (SSE)</p></div>
+    <div class="row"><h3 data-fr="Cache &amp; Automatisation">Caching &amp; Automation</h3><p data-fr="Redis, n8n (workflows, webhooks, intégrations d’API)">Redis, n8n (workflows, webhooks, API integrations)</p></div>
+    <div class="row"><h3 data-fr="Systèmes &amp; Outils">Systems &amp; Tools</h3><p>Linux, Unix, IntelliJ IDEA, Eclipse, Android Studio, Talend, Power BI</p></div>
+    <div class="row"><h3 data-fr="Méthodes">Methods</h3><p data-fr="Scrum, Agile, UML, MERISE, MVC, programmation orientée objet">Scrum, Agile, UML, MERISE, MVC, object-oriented programming</p></div>
+    <div class="row"><h3 data-fr="Stockage">Storage</h3><p data-fr="MinIO (stockage d’objets, API S3)">MinIO (object storage, S3 API)</p></div>
+    <div class="row"><h3 data-fr="Big Data <small>(notions)</small>">Big Data <small>(basics)</small></h3><p>Hadoop, Pig, MapReduce</p></div>
   </div>
 </div></section>
 
@@ -284,25 +671,153 @@
   </div>
 </div></section>
 
-<section id="stack"><div class="wrap">
-  <h2 data-fr="Compétences techniques">Stack</h2>
-  <p class="lead" data-fr="Les outils que j’utilise au quotidien.">The tools I use day to day.</p>
-  <div class="stack">
-    <div class="row"><h3 data-fr="Langages">Languages</h3><p data-fr="Java <small>(avancé)</small>, Python, PHP, C++, SQL, PL/SQL, JavaScript, HTML, CSS">Java <small>(advanced)</small>, Python, PHP, C++, SQL, PL/SQL, JavaScript, HTML, CSS</p></div>
-    <div class="row"><h3>Frameworks</h3><p>Spring Boot, Spring MVC, Spring Data JPA (Hibernate), Spring Security, Spring Cloud, REST API, OpenFeign, Swagger, ReactJS, Thymeleaf, JEE</p></div>
-    <div class="row"><h3 data-fr="Bases de données">Databases</h3><p>MySQL, Oracle, SQL Server</p></div>
-    <div class="row"><h3 data-fr="Tests">Testing</h3><p>JUnit 5, Mockito, Postman</p></div>
-    <div class="row"><h3 data-fr="Outils">Tools</h3><p>Git/GitHub, Maven, Docker, IntelliJ IDEA, Eclipse, Android Studio, Talend, Power BI, n8n</p></div>
-    <div class="row"><h3 data-fr="Méthodes et modélisation">Methods and modeling</h3><p data-fr="Scrum, Agile, UML, MERISE, MVC, programmation orientée objet">Scrum, Agile, UML, MERISE, MVC, object-oriented programming</p></div>
-    <div class="row"><h3>Big Data </h3><p>Hadoop, Pig, MapReduce</p></div>
-  </div>
-</div></section>
-
 </main>
 
 <footer><div class="wrap"><span>© 2026 Ilyasse Lasri</span><span data-fr="Ingénieur Informatique &amp; Réseaux, Rabat">IT &amp; Networks Engineer, Rabat</span></div></footer>
 
-<script src="script.js" defer></script>
+<script>
+/* ---- theme ---- */
+/* theme */
+(function(){
+  var r=document.documentElement,b=document.getElementById('theme');
+  try{var s=localStorage.getItem('theme');if(s==='dark'||s==='light')r.setAttribute('data-theme',s)}catch(e){}
+  if(!r.hasAttribute('data-theme'))r.setAttribute('data-theme',matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');
+  function isDark(){return r.getAttribute('data-theme')?r.getAttribute('data-theme')==='dark':matchMedia('(prefers-color-scheme:dark)').matches}
+  b.setAttribute('aria-pressed',String(isDark()));
+  b.addEventListener('click',function(){
+    var n=isDark()?'light':'dark';r.setAttribute('data-theme',n);b.setAttribute('aria-pressed',String(n==='dark'));
+    try{localStorage.setItem('theme',n)}catch(e){}
+  });
+})();
+
+/* ---- language ---- */
+/* language toggle */
+(function(){
+  var els=[].slice.call(document.querySelectorAll('[data-fr]')),btn=document.getElementById('lang');
+  els.forEach(function(e){e.setAttribute('data-en',e.innerHTML)});
+  var tEn=document.title,tFr='Ilyasse Lasri – Ingénieur Informatique & Réseaux';
+  function set(l){
+    els.forEach(function(e){e.innerHTML=e.getAttribute('data-'+l)});
+    document.documentElement.lang=l;btn.textContent=l==='fr'?'EN':'FR';
+    btn.setAttribute('aria-label',l==='fr'?'Switch to English':'Passer en français');
+    document.title=l==='fr'?tFr:tEn;
+    try{localStorage.setItem('lang',l)}catch(x){}
+  }
+  var saved='fr';try{var stored=localStorage.getItem('lang');if(stored==='en'||stored==='fr')saved=stored}catch(x){}
+  set(saved);
+  btn.addEventListener('click',function(){set(document.documentElement.lang==='fr'?'en':'fr')});
+})();
+
+/* ---- architecture-toggle ---- */
+/* architecture toggle */
+(function(){var b=document.getElementById('archToggle'),p=document.getElementById('archPanel'),c=b.closest('.proj');b.addEventListener('click',function(){var o=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',o);p.hidden=!o;c.classList.toggle('open',o);if(o)p.scrollIntoView({block:'nearest',behavior:'smooth'})})})();
+
+/* ---- event-architecture-toggle ---- */
+(function(){var b=document.getElementById('eventArchToggle'),p=document.getElementById('eventArchPanel'),c=b.closest('.proj');b.addEventListener('click',function(){var o=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',o);p.hidden=!o;c.classList.toggle('event-arch-open',o);if(o)c.scrollIntoView({block:'nearest',behavior:'smooth'})})})();
+
+/* ---- iot-illustration-toggle ---- */
+(function(){var b=document.getElementById('iotToggle'),p=document.getElementById('iotPanel'),c=b.closest('.proj');b.addEventListener('click',function(){var o=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',o);p.hidden=!o;c.classList.toggle('iot-open',o);if(o)c.scrollIntoView({block:'nearest',behavior:'smooth'})})})();
+
+/* ---- lanyard ---- */
+/* lanyard physics: verlet rope + two-point rigid card, fixed timestep */
+(function(){
+  var stage=document.getElementById('stage'),card=document.getElementById('card'),path=document.getElementById('ropePath');
+  var N=6,L=34,CW=260,CH=400,H=1/120,G=0.2,DAMP=0.991,ITER=16;
+  var P=[],IM=[],ax=0,ay=-6,clip=N,low=N+1,drag=false,gx=0,gy=0,tx=0,ty=0,acc=0,last=0,vis=true;
+  var reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+  /* look: stitched strap, flat metal anchor and clip */
+  var NS='http://www.w3.org/2000/svg',rope=document.getElementById('rope');
+  function mk(tag,at,st){var e=document.createElementNS(NS,tag),k;for(k in at)e.setAttribute(k,at[k]);for(k in st||{})e.style[k]=st[k];return e}
+  var defs=mk('defs');
+  defs.innerHTML='';
+  rope.insertBefore(defs,rope.firstChild);
+  var shadow=mk('path',{fill:'none','stroke-linecap':'round','stroke-linejoin':'round',transform:'translate(5 8)'},{stroke:'var(--border)',strokeWidth:'1px'});
+  var edge=mk('path',{fill:'none','stroke-linecap':'round','stroke-linejoin':'round'},{stroke:'var(--border)',strokeWidth:'15px'});
+  var stitch=mk('path',{fill:'none','stroke-linecap':'round','stroke-linejoin':'round','stroke-dasharray':'3 6'},{stroke:'var(--muted)',strokeWidth:'1.4px'});
+  path.style.strokeWidth='11px';path.setAttribute('stroke-linejoin','round');
+  rope.insertBefore(shadow,path);rope.insertBefore(edge,path);path.parentNode.appendChild(stitch);
+  var anchor=mk('rect',{width:28,height:11,rx:5,y:-14,fill:'var(--elevated)',stroke:'var(--border)','stroke-width':.8});
+  rope.appendChild(anchor);
+  var layers=[shadow,edge,path,stitch];
+  var clipEl=document.createElement('div');
+  clipEl.setAttribute('aria-hidden','true');
+  clipEl.style.cssText='position:absolute;left:0;top:0;width:30px;height:46px;pointer-events:none;z-index:3;transform-origin:50% 29px;will-change:transform';
+  clipEl.innerHTML='<svg viewBox="0 0 30 46" width="30" height="46"><rect x="6" y="1.5" width="18" height="26" rx="9" fill="none" stroke="var(--border)" stroke-width="3.5"/><rect x="9" y="22" width="12" height="14" rx="3" fill="var(--elevated)" stroke="var(--border)" stroke-width=".8"/><rect x="12.5" y="26" width="5" height="6" rx="2.5" fill="var(--border)" opacity=".55"/></svg>';
+  stage.appendChild(clipEl);
+  function size(){ax=stage.clientWidth/2}
+  function init(){
+    size();P=[];IM=[];
+    for(var i=0;i<=N+1;i++){
+      var y=ay+(i<=N?i*L:N*L+CH);
+      P.push({x:ax,y:y,px:ax-(reduce?0:(i/(N+1))*2),py:y});
+      IM.push(i===0?0:(i>=N?0.55:1));
+    }
+  }
+  function len(i){return i<N?L:CH}
+  function step(){
+    P[0].x=ax;P[0].y=ay;P[0].px=ax;P[0].py=ay;
+    for(var i=1;i<P.length;i++){
+      var p=P[i];
+      if(drag&&i===clip){
+        var cx=Math.min(Math.max(tx,-1e4),1e4),cy=ty,dx=cx-ax,dy=cy-ay,d=Math.hypot(dx,dy),max=N*L;
+        if(d>max){cx=ax+dx/d*max;cy=ay+dy/d*max}
+        p.px=p.x;p.py=p.y;p.x+=(cx-p.x)*0.2;p.y+=(cy-p.y)*0.2;continue;
+      }
+      var vx=(p.x-p.px)*DAMP,vy=(p.y-p.py)*DAMP;
+      p.px=p.x;p.py=p.y;p.x+=vx;p.y+=vy+G*(i>=N?1.6:1);
+    }
+    for(var k=0;k<ITER;k++){
+      for(var s=0;s<=N;s++){
+        var a=P[s],b=P[s+1],ia=IM[s],ib=IM[s+1];
+        if(drag&&s===clip)ia=0; if(drag&&s+1===clip)ib=0;
+        var dx2=b.x-a.x,dy2=b.y-a.y,dist=Math.hypot(dx2,dy2)||1e-6,diff=(dist-len(s))/dist,w=ia+ib;
+        if(!w)continue;
+        a.x+=dx2*diff*ia/w;a.y+=dy2*diff*ia/w;b.x-=dx2*diff*ib/w;b.y-=dy2*diff*ib/w;
+      }
+      P[0].x=ax;P[0].y=ay;
+    }
+  }
+  function render(){
+    var c=P[clip],q=P[low],ang=Math.atan2(-(q.x-c.x),q.y-c.y);
+    var vx=c.x-c.px,ry=reduce?0:Math.max(-14,Math.min(14,vx*2.4));
+    card.style.transform='perspective(1000px) translate3d('+(c.x-CW/2)+'px,'+c.y+'px,0) rotate('+ang+'rad) rotateY('+ry+'deg)';
+    card.style.setProperty('--sx',(50-ang*180-ry*2)+'%');
+    clipEl.style.transform='translate3d('+(c.x-15)+'px,'+(c.y-29)+'px,0) rotate('+ang+'rad)';
+    anchor.setAttribute('x',P[0].x-14);
+    var d='M'+P[0].x+' '+P[0].y;
+    for(var i=1;i<=N;i++){
+      var m=P[i],n=P[Math.min(i+1,N)];
+      if(i<N)d+=' Q'+m.x+' '+m.y+' '+((m.x+n.x)/2)+' '+((m.y+n.y)/2);else d+=' L'+m.x+' '+m.y;
+    }
+    for(var li=0;li<layers.length;li++)layers[li].setAttribute('d',d);
+  }
+  function frame(t){
+    requestAnimationFrame(frame);
+    if(!vis){last=t;return}
+    var dt=Math.min((t-last)/1000||0,0.05);last=t;acc+=dt;
+    size();
+    while(acc>=H){step();acc-=H}
+    render();
+  }
+  function pt(e){var r=stage.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}}
+  card.addEventListener('pointerdown',function(e){
+    drag=true;card.classList.add('grab');card.setPointerCapture(e.pointerId);
+    var p=pt(e);gx=p.x-P[clip].x;gy=p.y-P[clip].y;tx=P[clip].x;ty=P[clip].y;e.preventDefault();
+  });
+  card.addEventListener('pointermove',function(e){if(!drag)return;var p=pt(e);tx=p.x-gx;ty=p.y-gy});
+  function up(){drag=false;card.classList.remove('grab')}
+  card.addEventListener('pointerup',up);card.addEventListener('pointercancel',up);
+  document.getElementById('swing').addEventListener('click',function(){
+    var dir=Math.random()<.5?-1:1;
+    for(var i=1;i<P.length;i++)P[i].px-=dir*(0.55+i*.12);
+  });
+  new IntersectionObserver(function(es){vis=es[0].isIntersecting}).observe(stage);
+  init();render();requestAnimationFrame(function(t){last=t;frame(t)});
+})();
+
+
+</script>
 
 </body>
 </html>
